@@ -9,7 +9,9 @@ import (
 )
 
 const freeDeliveryThresholdSantim = 50000
+
 var ErrEmptyOrder = errors.New("empty order")
+
 type Order struct {
 	Items []menu.Dish
 	Area  string
