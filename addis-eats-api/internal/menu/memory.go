@@ -1,11 +1,9 @@
 package menu
 
-// memoryStore holds the Addis Eats menu in memory using a slice.
 type memoryStore struct {
 	dishes []Dish
 }
 
-// NewMemoryStore creates an in-memory store preloaded with the eight Addis Eats dishes.
 func NewMemoryStore() *memoryStore {
 	return &memoryStore{
 		dishes: []Dish{
@@ -21,12 +19,10 @@ func NewMemoryStore() *memoryStore {
 	}
 }
 
-// All returns all dishes in the menu.
 func (s *memoryStore) All() ([]Dish, error) {
 	return s.dishes, nil
 }
 
-// ByID finds and returns the dish matching id, or ErrNotFound if it does not exist.
 func (s *memoryStore) ByID(id string) (Dish, error) {
 	for _, d := range s.dishes {
 		if d.ID == id {

@@ -9,7 +9,6 @@ import (
 	"addis-eats-api/internal/menu"
 )
 
-// application holds the dependencies shared by our HTTP handlers.
 type application struct {
 	logger *log.Logger
 	dishes menu.DishReader

@@ -1,0 +1,55 @@
+@baseUrl = http://localhost:8080
+
+### Health check (200 OK)
+GET {{baseUrl}}/health
+
+### Get all menu dishes (200 OK)
+GET {{baseUrl}}/menu
+
+### Get one dish by ID (200 OK)
+GET {{baseUrl}}/menu/d2
+
+### Get unknown dish (404 Not Found)
+GET {{baseUrl}}/menu/zzz
+
+### Unsupported method on /menu (405 Method Not Allowed)
+POST {{baseUrl}}/menu
+
+### Create valid order (201 Created)
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "area": "Bole",
+  "phone": "0911223344",
+  "dish_ids": ["d1", "d2", "d4"]
+}
+
+### Create order with invalid JSON (400 Bad Request)
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "area": "Bole",
+  "phone": "0911223344",
+  "dish_ids": [
+
+### Create order with unknown dish ID (400 Bad Request)
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "area": "Bole",
+  "phone": "0911223344",
+  "dish_ids": ["d999"]
+}
+
+### Create order with unserved delivery area Ayat (400 Bad Request)
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "area": "Ayat",
+  "phone": "0911223344",
+  "dish_ids": ["d1"]
+}
